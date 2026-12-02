@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Исламова Алина — Медиацентр</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0a0a;
+      color: #e8e8e8;
+      line-height: 1.6;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* HERO */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #1e1e1e;
+      padding: 60px 0;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #888;
+      border: 1px solid #2a2a2a;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: #ff4d4d; }
+    .hero-sub {
+      font-size: 20px;
+      color: #aaa;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    .hero-desc {
+      font-size: 16px;
+      color: #777;
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+    .hero-contacts { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .btn-primary { background: #ff4d4d; color: #fff; }
+    .btn-primary:hover { background: #e63e3e; transform: translateY(-2px); }
+    .btn-outline { border: 1px solid #333; color: #ccc; }
+    .btn-outline:hover { border-color: #666; color: #fff; }
+
+    .hero-photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: #141414;
+      border-radius: 24px;
+      border: 1px solid #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #444;
+      font-size: 14px;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 50%, rgba(255,77,77,0.06) 100%);
+      pointer-events: none;
+    }
+
+    /* SECTIONS */
+    section { padding: 80px 0; border-bottom: 1px solid #1a1a1a; }
+    .section-label {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ff4d4d;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      margin-bottom: 40px;
+      letter-spacing: -0.5px;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .skill-card {
+      background: #111;
+      border: 1px solid #1f1f1f;
+      border-radius: 16px;
+      padding: 24px;
+      transition: 0.2s;
+    }
+    .skill-card:hover { border-color: #333; transform: translateY(-3px); }
+    .skill-card h3 { font-size: 16px; margin-bottom: 12px; color: #fff; }
+    .skill-card ul { list-style: none; }
+    .skill-card li {
+      font-size: 14px;
+      color: #888;
+      padding: 4px 0;
+      padding-left: 18px;
+      position: relative;
+    }
+    .skill-card li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: #ff4d4d;
+      font-size: 12px;
+    }
+
+    /* PORTFOLIO */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .work-card {
+      background: #111;
+      border: 1px solid #1f1f1f;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: 0.2s;
+    }
+    .work-card:hover { border-color: #333; transform: translateY(-4px); }
+    .work-media {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #0d0d0d;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #444;
+      font-size: 13px;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    .work-media iframe { width: 100%; height: 100%; border: 0; }
+    .work-body { padding: 22px; }
+    .work-tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #ff4d4d;
+      background: rgba(255,77,77,0.08);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .work-body h3 { font-size: 18px; margin-bottom: 8px; }
+    .work-body p { font-size: 14px; color: #888; }
+    .work-role { font-size: 12px; color: #666; margin-top: 10px; }
+
+    /* CONTACT */
+    .contact-block {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      background: linear-gradient(135deg, #111, #0d0d0d);
+      border: 1px solid #1f1f1f;
+      border-radius: 24px;
+      padding: 48px;
+    }
+    .contact-block h2 { font-size: clamp(24px, 3vw, 32px); }
+    .contact-block p { color: #888; margin-top: 8px; }
+    .contact-links { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      color: #444;
+      font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+      .hero-photo { max-width: 320px; margin: 0 auto; }
+      .contact-block { padding: 32px; }
+      section { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container hero-inner">
+      <div>
+        <div class="hero-badge">Медиацентр</div>
+        <h1>Исламова <span>Алина</span></h1>
+        <div class="hero-sub">Монтаж коротких видео</div>
+        <p class="hero-desc">
+          Собираю короткие видео, которые досматривают: из сырого материала — в готовый клип с ритмом, титрами и звуком. Работаю с SMM-форматом: вертикаль, динамика, попадание в площадку.
+        </p>
+        <div class="hero-contacts">
+          <a class="btn btn-primary" href="https://t.me/onet_onet" target="_blank">Telegram</a>
+          <a class="btn btn-outline" href="#portfolio">Смотреть работы</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <!-- Сюда можно вставить фото: <img src="images/alina.jpg" alt="Алина" style="width:100%;height:100%;object-fit:cover;"> -->
+        Место под твоё фото<br>(загрузи файл в папку images/)
+      </div>
+    </div>
+  </header>
+
+  <!-- SKILLS -->
+  <section>
+    <div class="container">
+      <div class="section-label">Компетенции</div>
+      <h2 class="section-title">Что я умею</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Монтаж</h3>
+          <ul>
+            <li>Вертикальные видео 9:16</li>
+            <li>Ритм и динамика, склейки под музыку</li>
+            <li>Титры, субтитры, акценты</li>
+            <li>Базовая цветокоррекция</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <h3>Форматы</h3>
+          <ul>
+            <li>Reels</li>
+            <li>Shorts</li>
+            <li>VK Клипы</li>
+            <li>Адаптация под площадки</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <h3>Оформление</h3>
+          <ul>
+            <li>Обложки и превью</li>
+            <li>Подбор звука</li>
+            <li>Работа с исходниками</li>
+            <li>Дедлайны и правки</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="container">
+      <div class="section-label">Портфолио</div>
+      <h2 class="section-title">Примеры работ</h2>
+      <div class="portfolio-grid">
+
+        <!-- Пример работы (встроен с Google Drive) -->
+        <div class="work-card">
+          <div class="work-media">
+            <iframe src="https://drive.google.com/file/d/1TGzcxReT_2BlBaTKJkQYxbyR0sDswJ_x/preview" allow="autoplay"></iframe>
+          </div>
+          <div class="work-body">
+            <span class="work-tag">Пример</span>
+            <h3>Пример работы</h3>
+            <p>Короткое видео: монтаж, ритм, титры.</p>
+            <div class="work-role">Роль: монтаж, оформление</div>
+          </div>
+        </div>
+
+        <!-- Кейс: Калачи -->
+        <div class="work-card">
+          <div class="work-media">Превью видео<br>(вставь картинку или iframe)</div>
+          <div class="work-body">
+            <span class="work-tag">SMM</span>
+            <h3>Кафе «Калачи»</h3>
+            <p>Серия коротких видео для соцсетей: атмосфера, меню, акции.</p>
+            <div class="work-role">Роль: монтаж, титры, звук</div>
+          </div>
+        </div>
+
+        <!-- Кейс: Уралочка -->
+        <div class="work-card">
+          <div class="work-media">Превью видео<br>(вставь картинку или iframe)</div>
+          <div class="work-body">
+            <span class="work-tag">SMM</span>
+            <h3>«Уралочка»</h3>
+            <p>Короткие видео для соцсетей, адаптация под площадки.</p>
+            <div class="work-role">Роль: монтаж, адаптация</div>
+          </div>
+        </div>
+
+        <!-- Кейс: Спартакиада -->
+        <div class="work-card">
+          <div class="work-media">Превью видео<br>(вставь картинку или iframe)</div>
+          <div class="work-body">
+            <span class="work-tag">SMM</span>
+            <h3>Спартакиада</h3>
+            <p>Репортажные клипы с событий, динамичная нарезка.</p>
+            <div class="work-role">Роль: монтаж</div>
+          </div>
+        </div>
+
+        <!-- Кейс: Солнышко -->
+        <div class="work-card">
+          <div class="work-media">Превью видео<br>(вставь картинку или iframe)</div>
+          <div class="work-body">
+            <span class="work-tag">SMM</span>
+            <h3>«Солнышко»</h3>
+            <p>Видео для соцсетей проекта, оформление и монтаж.</p>
+            <div class="work-role">Роль: монтаж, оформление</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section style="border-bottom:none;">
+    <div class="container">
+      <div class="contact-block">
+        <div>
+          <h2>Давай поработаем</h2>
+          <p>Открыта к проектам и коллаборациям</p>
+        </div>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="https://t.me/onet_onet" target="_blank">@onet_onet</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">Исламова Алина · Медиацентр · 2026</div>
+  </footer>
+
+</body>
+</html>
